@@ -25,7 +25,7 @@ SIGLAS = {
 
 # Valores que el RTCV usa para "sin dato" en escalera, planta o puerta.
 SIN_DATO = {"", "OD", "OS", "T"}
-PLANTA_BAJA = {"BJ", "B0", "BO", "00", "0"}
+PLANTA_BAJA = {"BJ", "B0", "BO", "B", "00", "0"}
 
 # Etiquetas de bloque, escalera, planta y puerta: "Pl:00", "PL: BJ", "PTA: 4"...
 _ETIQUETA = re.compile(r"\b(BL|ESC|ES|PTA|PT|PL)\s*:\s*(\S+)", re.IGNORECASE)
@@ -71,10 +71,15 @@ def normalize_planta(s: str | None) -> str | None:
 
 
 def normalize_puerta(s: str | None) -> str | None:
+    """Puertas numéricas con al menos dos dígitos, como el Catastro ("6" → "06").
+
+    Ojo: una puerta "B" es la puerta B, no un bajo; por eso aquí no se usa
+    PLANTA_BAJA.
+    """
     texto = normalize_campo(s)
-    if texto is None:
-        return None
-    return "00" if texto in PLANTA_BAJA else texto
+    if texto is not None and texto.isdigit():
+        return texto.zfill(2)
+    return texto
 
 
 @dataclass(frozen=True)
