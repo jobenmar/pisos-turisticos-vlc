@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: vut
+      POSTGRES_PASSWORD: vut
+      POSTGRES_DB: vutvlc
+    ports:
+      # 5433 en el host para no chocar con otros PostgreSQL locales.
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Se ejecuta solo la primera vez que se crea el volumen.
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/10-init-test-db.sql:ro
+
+volumes:
+  pgdata:
