@@ -117,6 +117,19 @@ def test_door_number_is_not_portal_number(sembrado):
     assert [s.rc14 for s in sugerencias].index(CUENCA) < [s.rc14 for s in sugerencias].index("4818508YJ2741H")
 
 
+def test_nearby_building_shows_its_portal_not_a_flat(sembrado):
+    # Al buscar "cuenca 51" puede salir el 59 como sugerencia cercana: debe
+    # mostrarse como edificio ("CL CUENCA 59"), no con el texto de un piso.
+    cuenca59 = "4818508YJ2741H"
+    vivienda(sembrado, "CV-VUT0000009-V", "CL CUENCA, 59, Es:1 Pl:01 Pt:02", cuenca59)
+    inmueble(sembrado, cuenca59, 1, "CL", "CUENCA", "59", "1", "01", "02")
+    rebuild_index(sembrado)
+
+    sugerencia = next(s for s in autocomplete(sembrado, "cuenca 51") if s.rc14 == cuenca59)
+
+    assert sugerencia.texto == "CL CUENCA 59"
+
+
 def test_first_number_is_the_portal(sembrado):
     assert autocomplete(sembrado, "cuenca 51 1 2")[0].rc14 == CUENCA
 

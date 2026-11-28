@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Viviendas turísticas registradas en València{% endblock %}</title>
+  <meta name="description" content="Consulta si una vivienda de València consta en el Registro de Turismo de la Comunitat Valenciana.">
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
+</head>
+<body>
+  <header class="cabecera">
+    <a href="/" class="marca">Viviendas turísticas<br><span>registradas en València</span></a>
+  </header>
+
+  {% if estado.desactualizado %}
+  <div class="aviso" role="status">
+    Los datos pueden no estar actualizados: la última actualización del registro es del
+    {{ estado.ultima_ingesta_ok | fecha or "—" }}.
+  </div>
+  {% endif %}
+
+  <main>
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <p>{{ ATRIBUCION }}</p>
+    <p>
+      Registro actualizado el {{ estado.ultima_ingesta_ok | fecha or "—" }}.
+      Direcciones del Catastro con fecha {{ estado.catastro_fecha_datos | fecha or "—" }}
+      (consultadas el {{ estado.catastro_fecha_acceso | fecha or "—" }}).
+    </p>
+    <p>Este buscador no es un servicio de la Generalitat Valenciana ni del Catastro.</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

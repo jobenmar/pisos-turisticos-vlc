@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_textos.html" import texto_estado, etiqueta_estado, texto_baja, piso %}
+
+{% block titulo %}{{ edificio.direccion }} · Viviendas turísticas registradas{% endblock %}
+
+{% macro tarjeta(unidad) -%}
+<article class="piso estado-borde-{{ unidad.estado }}{% if unidad.rc20 and unidad.rc20 == destacado %} destacado{% endif %}"
+         {%- if unidad.rc20 %} id="{{ unidad.rc20 }}"{% endif %}>
+  <header>
+    <h3>{{ piso(unidad) }}</h3>
+    <span class="estado estado-{{ unidad.estado }}">{{ etiqueta_estado(unidad.estado) }}</span>
+  </header>
+  {% if unidad.coincidencia == "por_direccion" %}
+  <p class="nota">Posible coincidencia por dirección: el registro no indica la referencia catastral.</p>
+  {% endif %}
+  {% if unidad.registros %}
+  <ul class="registros">
+    {% for r in unidad.registros %}
+    <li>
+      <strong>{{ r.signatura }}</strong>:
+      {% if r.estado == "alta" %}en alta{% else %}{{ texto_baja(r) }}{% endif %}
+      {%- if r.fecha_alta %}, inscrita el {{ r.fecha_alta | fecha }}{% endif %}
+      {%- if r.plazas_totales %}, {{ r.plazas_totales }} plazas{% endif %}.
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if unidad.rc20 %}<p class="rc">Ref. catastral {{ unidad.rc20 }}</p>{% endif %}
+</article>
+{%- endmacro %}
+
+{% block contenido %}
+<p class="volver"><a href="/">← Nueva búsqueda</a></p>
+
+<section class="resumen">
+  <h1>{{ edificio.direccion }}</h1>
+  <p>
+    En este edificio constan <strong>{{ edificio.n_registradas }}</strong>
+    {{ "vivienda turística registrada" if edificio.n_registradas == 1 else "viviendas turísticas registradas" }}
+    y <strong>{{ edificio.n_bajas }}</strong> {{ "dada de baja" if edificio.n_bajas == 1 else "dadas de baja" }}.
+  </p>
+  {% if edificio.clave_portal %}
+  <p class="nota">
+    No hemos podido identificar este edificio en el Catastro. Solo se muestran las viviendas que constan
+    en el registro; no sabemos qué otros pisos tiene.
+  </p>
+  {% endif %}
+  {% if enlace_catastro %}
+  <p><a href="{{ enlace_catastro }}" rel="noopener" target="_blank">Ver el edificio en la Sede Electrónica del Catastro ↗</a></p>
+  {% endif %}
+</section>
+
+{# Cada estado se explica una sola vez, solo los que aparecen en este edificio. #}
+{% set estados = edificio.unidades | map(attribute="estado") | list %}
+<section class="leyenda">
+  <dl>
+    {% for estado in ["registrada", "baja", "no_consta"] if estado in estados %}
+    <dt><span class="estado estado-{{ estado }}">{{ etiqueta_estado(estado) }}</span></dt>
+    <dd>{{ texto_estado(estado) }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+
+{% if con_registro %}
+<section>
+  <h2>Pisos con inscripciones en el registro</h2>
+  {% for unidad in con_registro %}{{ tarjeta(unidad) }}{% endfor %}
+</section>
+{% endif %}
+
+{% if edificio.sin_piso %}
+<section>
+  <h2>Registros sin piso concreto en este edificio</h2>
+  <p class="nota">El registro no indica planta y puerta, o no coinciden con ningún piso del Catastro.</p>
+  <ul class="registros">
+    {% for r in edificio.sin_piso %}
+    <li>
+      <strong>{{ r.signatura }}</strong>:
+      {% if r.estado == "alta" %}en alta{% else %}{{ texto_baja(r) }}{% endif %}
+      {%- if r.plazas_totales %}, {{ r.plazas_totales }} plazas{% endif %}.
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if sin_registro %}
+<section>
+  <details>
+    <summary>Ver todos los pisos ({{ sin_registro | length }} sin inscripciones en el registro)</summary>
+    <ul class="lista-pisos">
+      {% for unidad in sin_registro %}
+      <li{% if unidad.rc20 %} id="{{ unidad.rc20 }}"{% endif %}>{{ piso(unidad) }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,124 @@
+/* Móvil primero: todo pensado para ~375 px y luego se ensancha. */
+:root {
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --texto: #1d2329;
+  --suave: #5b6670;
+  --borde: #d9dee3;
+  --acento: #1f5fa8;
+  --registrada: #1f5fa8;
+  --registrada-fondo: #e6eef8;
+  --baja: #6b7280;
+  --baja-fondo: #eef0f2;
+  --aviso: #8a5a00;
+  --aviso-fondo: #fff4d6;
+  --destacado: #f2b705;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14181c;
+    --superficie: #1d2228;
+    --texto: #e6e9ec;
+    --suave: #a3adb7;
+    --borde: #333b43;
+    --acento: #7fb0ea;
+    --registrada: #9cc3f0;
+    --registrada-fondo: #1e3350;
+    --baja: #b4bcc4;
+    --baja-fondo: #2a3037;
+    --aviso: #ffd27a;
+    --aviso-fondo: #3d3015;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main { padding: 0 16px 32px; max-width: 720px; margin: 0 auto; }
+a { color: var(--acento); }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 16px 0 8px; }
+h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+h3 { font-size: 1rem; margin: 0; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.cabecera { background: var(--superficie); border-bottom: 1px solid var(--borde); padding: 12px 16px; }
+.marca { color: var(--texto); text-decoration: none; font-weight: 700; line-height: 1.2; }
+.marca span { font-weight: 400; color: var(--suave); font-size: 0.9rem; }
+
+.aviso {
+  background: var(--aviso-fondo); color: var(--aviso);
+  padding: 10px 16px; font-size: 0.9rem; border-bottom: 1px solid var(--borde);
+}
+
+.ayuda, .nota, .rc, .volver { color: var(--suave); font-size: 0.9rem; }
+.nota { border-left: 3px solid var(--borde); padding-left: 10px; }
+
+/* Buscador */
+.formulario { position: relative; }
+.formulario input {
+  width: 100%; font-size: 1.05rem; padding: 14px 16px;
+  border: 2px solid var(--borde); border-radius: 12px;
+  background: var(--superficie); color: var(--texto);
+}
+.formulario input:focus { outline: none; border-color: var(--acento); }
+
+.sugerencias {
+  list-style: none; margin: 6px 0 0; padding: 4px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+}
+.sugerencias li {
+  padding: 12px; border-radius: 8px; cursor: pointer;
+  min-height: 44px; /* tamaño cómodo para el dedo */
+}
+.sugerencias li[aria-selected="true"], .sugerencias li:hover { background: var(--registrada-fondo); }
+.sugerencias .tipo { display: block; font-size: 0.8rem; color: var(--suave); }
+
+/* Estados */
+.estado {
+  display: inline-block; white-space: nowrap; font-size: 0.8rem; font-weight: 600;
+  padding: 2px 10px; border-radius: 999px; border: 1px solid transparent;
+}
+.estado-registrada { background: var(--registrada-fondo); color: var(--registrada); }
+.estado-baja { background: var(--baja-fondo); color: var(--baja); }
+.estado-no_consta { border-color: var(--borde); color: var(--suave); }
+
+.explicacion dl, .leyenda dl { margin: 0; }
+.explicacion dt, .leyenda dt { margin-top: 14px; }
+.explicacion dd, .leyenda dd { margin: 4px 0 0; color: var(--suave); font-size: 0.95rem; }
+.leyenda {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px;
+  padding: 2px 14px 14px; margin-top: 16px;
+}
+.cifras { margin-top: 20px; }
+
+/* Ficha de edificio */
+.resumen p { margin: 8px 0; }
+.piso {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-left-width: 5px; border-radius: 12px; padding: 14px; margin: 12px 0;
+}
+.piso header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.piso p { margin: 8px 0 0; }
+.estado-borde-registrada { border-left-color: var(--registrada); }
+.estado-borde-baja { border-left-color: var(--baja); }
+.destacado { box-shadow: 0 0 0 3px var(--destacado); scroll-margin-top: 16px; }
+
+.registros { margin: 8px 0 0; padding-left: 20px; font-size: 0.95rem; }
+.lista-pisos { columns: 2; padding-left: 20px; font-size: 0.95rem; }
+details summary { cursor: pointer; color: var(--acento); padding: 8px 0; }
+
+.pie { color: var(--suave); font-size: 0.8rem; padding: 16px; border-top: 1px solid var(--borde); max-width: 720px; margin: 0 auto; }
+.pie p { margin: 4px 0; }
+
+@media (min-width: 720px) {
+  h1 { font-size: 1.9rem; }
+  .lista-pisos { columns: 3; }
+}

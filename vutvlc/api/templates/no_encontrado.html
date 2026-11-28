@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<p class="volver"><a href="/">← Nueva búsqueda</a></p>
+{% if referencia_invalida is defined %}
+<h1>Referencia catastral no válida</h1>
+<p>
+  «{{ referencia_invalida }}» no es una referencia catastral correcta. Debe tener 20 caracteres
+  (o 14 para un edificio) y sus dos últimas letras deben cuadrar con el resto. Revisa que esté bien copiada.
+</p>
+{% else %}
+<h1>No hemos encontrado esta dirección</h1>
+<p>Prueba a buscarla de nuevo escribiendo la calle y el número.</p>
+{% endif %}
+{% endblock %}

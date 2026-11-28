@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_textos.html" import texto_estado, etiqueta_estado %}
+
+{% block contenido %}
+<section class="buscador">
+  <h1>¿Consta esta vivienda como turística?</h1>
+  <p class="ayuda">Escribe la calle y el número, o la referencia catastral.</p>
+
+  <form action="/referencia" method="get" class="formulario" role="search" autocomplete="off">
+    <label for="busqueda" class="oculto">Dirección o referencia catastral</label>
+    <input id="busqueda" name="rc" type="search" placeholder="p. ej. calle Cuenca 51"
+           aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false" autofocus>
+    <ul id="sugerencias" class="sugerencias" role="listbox" hidden></ul>
+  </form>
+  <p id="sin-resultados" class="ayuda" hidden>No encontramos esa dirección. Prueba con otro nombre de calle o sin el tipo de vía.</p>
+</section>
+
+<section class="explicacion">
+  <h2>Qué significa cada resultado</h2>
+  <dl>
+    <dt><span class="estado estado-registrada">{{ etiqueta_estado("registrada") }}</span></dt>
+    <dd>{{ texto_estado("registrada") }}</dd>
+    <dt><span class="estado estado-baja">{{ etiqueta_estado("baja") }}</span></dt>
+    <dd>{{ texto_estado("baja") }}</dd>
+    <dt><span class="estado estado-no_consta">{{ etiqueta_estado("no_consta") }}</span></dt>
+    <dd>{{ texto_estado("no_consta") }}</dd>
+  </dl>
+  <p class="cifras">
+    En València constan {{ "{:,}".format(estado.totales.registradas).replace(",", ".") }} viviendas turísticas
+    registradas y {{ "{:,}".format(estado.totales.bajas).replace(",", ".") }} dadas de baja.
+  </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='app.js') }}" defer></script>
+{% endblock %}

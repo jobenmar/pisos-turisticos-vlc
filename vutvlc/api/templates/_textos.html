@@ -1,0 +1,32 @@
+{# Textos fijos de cada estado. Nunca se califica una vivienda de legal o ilegal. #}
+{% macro texto_estado(estado) -%}
+  {%- if estado == "registrada" -%}
+    Esta vivienda consta en el Registro de Turismo de la Comunitat Valenciana. Estar registrada no garantiza que tenga licencia municipal ni que se alquile en el periodo declarado.
+  {%- elif estado == "baja" -%}
+    Esta vivienda estuvo registrada y fue dada de baja.
+  {%- else -%}
+    No consta como vivienda de uso turístico en el registro. Puede deberse a que pertenezca a otra modalidad (bloque, apartamento turístico, hotel), a que se alquile por temporada (más de 10 noches), a un retraso en la publicación o a un error en los datos.
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro etiqueta_estado(estado) -%}
+  {%- if estado == "registrada" %}Registrada{% elif estado == "baja" %}Dada de baja{% else %}No consta{% endif -%}
+{%- endmacro %}
+
+{% macro texto_baja(registro) -%}
+  {%- if registro.fecha_baja_precision == "intervalo" -%}
+    dada de baja entre enero de 2025 y el {{ registro.fecha_baja | fecha }}
+  {%- elif registro.fecha_baja -%}
+    dada de baja el {{ registro.fecha_baja | fecha }}
+  {%- else -%}
+    dada de baja (fecha desconocida)
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro piso(unidad) -%}
+  {%- set partes = [] -%}
+  {%- if unidad.escalera %}{% set _ = partes.append("Esc. " ~ unidad.escalera) %}{% endif -%}
+  {%- if unidad.planta %}{% set _ = partes.append("Planta " ~ unidad.planta) %}{% endif -%}
+  {%- if unidad.puerta %}{% set _ = partes.append("Puerta " ~ unidad.puerta) %}{% endif -%}
+  {{ partes | join(" · ") if partes else "Inmueble sin planta ni puerta" }}
+{%- endmacro %}

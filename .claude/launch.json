@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "wsl",
+      "runtimeArgs": [
+        "bash",
+        "-lc",
+        "cd /mnt/c/Users/Jose/proyectos/pisos-turisticos-vlc && DATABASE_URL=postgresql://vut:vut@localhost:5433/vutvlc UV_LINK_MODE=copy uv run uvicorn vutvlc.api.app:app --host 0.0.0.0 --port 8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

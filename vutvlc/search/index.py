@@ -138,21 +138,25 @@ def autocomplete(conn: psycopg.Connection, q: str, limit: int = 10) -> list[Sugg
                 FROM candidatos
                 ORDER BY edificio, numero_exacto DESC, similitud DESC
             )
-            -- 3. Para cada edificio se muestra el portal del Catastro si lleva
-            --    el número buscado; si no, el texto que ha encajado (p. ej. la
-            --    dirección del registro en un edificio de esquina).
-            SELECT coalesce(portal.texto_mostrar, e.texto_mostrar),
-                   CASE WHEN portal.texto_mostrar IS NULL THEN e.origen ELSE 'catastro' END,
+            -- 3. Para cada edificio se muestra su portal del Catastro, salvo que
+            --    el portal no lleve el número buscado y el texto que ha encajado
+            --    sí (edificio de esquina: el registro dice "Blasco Ibáñez 100" y
+            --    el Catastro "PZ Honduras 35").
+            SELECT CASE WHEN portal.numero_ok OR NOT e.numero_exacto
+                        THEN coalesce(portal.texto_mostrar, e.texto_mostrar)
+                        ELSE e.texto_mostrar END,
+                   CASE WHEN portal.texto_mostrar IS NOT NULL AND (portal.numero_ok OR NOT e.numero_exacto)
+                        THEN 'catastro' ELSE e.origen END,
                    e.rc14,
                    NULL,
                    CASE WHEN e.rc14 IS NULL AND e.clave_portal IS NULL THEN e.signatura END,
                    e.clave_portal
             FROM por_edificio e
             LEFT JOIN LATERAL (
-                SELECT texto_mostrar FROM direccion_busqueda p
+                SELECT texto_mostrar, (%(numero)s = '' OR p.texto_norm ~ %(numero)s) AS numero_ok
+                FROM direccion_busqueda p
                 WHERE p.rc14 = e.rc14 AND p.origen = 'catastro'
-                  AND (%(numero)s = '' OR p.texto_norm ~ %(numero)s)
-                ORDER BY length(p.texto_mostrar)
+                ORDER BY numero_ok DESC, length(p.texto_mostrar)
                 LIMIT 1
             ) portal ON TRUE
             ORDER BY e.numero_exacto DESC, e.similitud DESC,
