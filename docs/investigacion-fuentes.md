@@ -116,6 +116,21 @@ Fuente principal: las [preguntas frecuentes oficiales de la Dirección General d
 - Acceso: https://www.sedecatastro.gob.es/Accesos/SECAccDescargaDatos.aspx. **Por confirmar:** si exige identificarse con certificado digital o Cl@ve, y el detalle del registro de inmueble (tipo 15: referencia de 20 caracteres con escalera, planta y puerta). Especificación: https://www.catastro.hacienda.gob.es/documentos/formatos_intercambio/catastro_fin_cat_2006.pdf
 - Permite tener todos los inmuebles de València en local y no llamar al Catastro en cada búsqueda.
 
+## 4f. Otras modalidades en datos abiertos (comprobado el 28/11/2026)
+
+- Datasets `tur-gestur-*`, diarios y con el mismo estilo de esquema:
+  - `vt`: viviendas de uso turístico;
+  - `alb`: albergues;
+  - `ca`: campings;
+  - `cr`: casas rurales;
+  - `ap`: áreas de pernocta;
+  - `afp`: acampadas en finca particular;
+  - `agv`: agencias de viajes.
+- **No hay dataset vigente de bloques ni de conjuntos de viviendas turísticas.** Solo aparecen en el histórico congelado de enero de 2025, con signatura `BL…`: 24 bloques y 2 conjuntos en alta en València.
+- Hoteles: `dades-turisme-hotels-comunitat-valenciana`, actualizado por última vez en junio de 2026. Parece congelado como el histórico.
+- **Pendiente:** decidir si se cargan los bloques y conjuntos del histórico como referencia aproximada. También se podría pedir a la Generalitat que publique su dataset diario.
+- **Hora de publicación:** el CSV de `tur-gestur-vt` se ha publicado a las 15:27 UTC (25/11) y a las 18:25 UTC (27/11). No es fija; la tarea diaria debería ejecutarse por la noche (≈ 21:00 UTC), no a las 17:00.
+
 ## 5. Para fases posteriores
 
 - Inside Airbnb (anuncios con número de licencia), para cruzar con el registro.
