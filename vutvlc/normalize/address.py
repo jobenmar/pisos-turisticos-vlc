@@ -53,13 +53,14 @@ def normalize_sigla(s: str) -> str:
     return SIGLAS.get(texto, texto)
 
 
-def _sin_dato(s: str | None) -> str | None:
+def normalize_campo(s: str | None) -> str | None:
+    """Bloque o escalera: texto normalizado, o None si es "sin dato" (T, OD, OS)."""
     texto = normalize_text(s or "")
     return None if texto in SIN_DATO else texto
 
 
 def normalize_planta(s: str | None) -> str | None:
-    texto = _sin_dato(s)
+    texto = normalize_campo(s)
     if texto is None:
         return None
     if texto in PLANTA_BAJA:
@@ -70,7 +71,7 @@ def normalize_planta(s: str | None) -> str | None:
 
 
 def normalize_puerta(s: str | None) -> str | None:
-    texto = _sin_dato(s)
+    texto = normalize_campo(s)
     if texto is None:
         return None
     return "00" if texto in PLANTA_BAJA else texto
@@ -110,8 +111,8 @@ def parse_rtcv_address(raw: str) -> ParsedAddress:
         via=via,
         via_norm=normalize_text(via),
         numero=m["numero"],
-        bloque=_sin_dato(campos["bloque"]),
-        escalera=_sin_dato(campos["escalera"]),
+        bloque=normalize_campo(campos["bloque"]),
+        escalera=normalize_campo(campos["escalera"]),
         planta=normalize_planta(campos["planta"]),
         puerta=normalize_puerta(campos["puerta"]),
         resto=resto,
